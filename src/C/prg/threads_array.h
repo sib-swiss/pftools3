@@ -298,10 +298,13 @@ static void *thread_xaliPT( void * _Data)
 			  
     if (nali <= 0) {
       /* xalip failed (e.g. inconsistent alignment with a very low cut-off): skip this profile/sequence pair */
-      fprintf(stderr,"Warning: xalip failed for profile %.*s (%.*s) (nali=%i) - skipped.\n%s\n",
+      const char * SeqId = SeqData.Data.Header;
+      if (*SeqId == '>' || *SeqId == '@') ++SeqId;
+      fprintf(stderr,"Warning: xalip failed for profile %.*s (%.*s) on sequence %.*s (nali=%i) - skipped.\n",
 	      (int) strcspn(prf->AC_Number, ";"), prf->AC_Number,
 	      (int) strcspn(prf->Identification, ";"), prf->Identification,
-	      nali, SeqData.Data.Header);
+	      (int) strcspn(SeqId, " \t\r\n"), SeqId,
+	      nali);
       continue;
     }
     

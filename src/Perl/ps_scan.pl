@@ -2,7 +2,7 @@
 
 # ps_scan - a PROSITE scanning program
 #
-# Revision: 1.90
+# Revision: 1.91
 #
 # Copyright (C) 2001-2020 SIB Swiss Institute of Bioinformatics
 # Authors:
@@ -34,6 +34,7 @@ use IO::File;
 use Carp qw(confess cluck);
 use vars qw(@ISA $VERSION $errpos $errstr);
 use strict;
+use Data::Dumper;
 
 
 ################################################################################
@@ -538,7 +539,7 @@ sub group_matches
 # initializations & parameters processing
 
 BEGIN {
-   $VERSION = '1.90';
+   $VERSION = '1.91';
 }
 
 # Can we use the IPC::Open2 module to communicate with
@@ -1182,7 +1183,6 @@ sub dispHits {# display hits (for 1 sequence, 1 motif)
                                                     $_ } @$visible_hits;
                 # n.b. pattern leveltags are only (-1) or (0) (if not, this
                 #  will give unexpected results!)
-        $opt_format    = 'gff';
     }
 
     if ( $opt_format eq "fasta" or $opt_psa_or_msa ) {
@@ -1227,7 +1227,7 @@ sub dispHits {# display hits (for 1 sequence, 1 motif)
             print $seqid, "\t", join( "\t", @pff ), "\n";
         }
     }
-    elsif ( $opt_format eq "gff" ) {
+    elsif ( $opt_format eq "gff" || $opt_format eq "ipro" ) {
         for my $hit ( @$visible_hits ) {
             my ( $subseq, $from, $to, $_psac, $pffrom, $pfto, $rawscore,
                  $nscore, $leveln, $levelt, $seqde ) = @$hit;
@@ -1472,6 +1472,9 @@ sub scanSeqFile {
                     # FIXME: should be done at the do_profile_scan level
                     # fix seqid (do_profile_scan sometimes
                     # returns ac|id instead of id)
+                    
+                    # EXPGE-313
+                    next if $opt_filterheader && $hit->[10] !~ /$opt_filterheader/o;
                     $hit->[3] = $psid;
                     push @{$all_hits_bypsac_byseqid->{$seq_id}->{$psac}},
                         $hit;

@@ -1183,7 +1183,6 @@ sub dispHits {# display hits (for 1 sequence, 1 motif)
                                                     $_ } @$visible_hits;
                 # n.b. pattern leveltags are only (-1) or (0) (if not, this
                 #  will give unexpected results!)
-        $opt_format    = 'gff';
     }
 
     if ( $opt_format eq "fasta" or $opt_psa_or_msa ) {
@@ -1228,7 +1227,7 @@ sub dispHits {# display hits (for 1 sequence, 1 motif)
             print $seqid, "\t", join( "\t", @pff ), "\n";
         }
     }
-    elsif ( $opt_format eq "gff" ) {
+    elsif ( $opt_format eq "gff" || $opt_format eq "ipro" ) {
         for my $hit ( @$visible_hits ) {
             my ( $subseq, $from, $to, $_psac, $pffrom, $pfto, $rawscore,
                  $nscore, $leveln, $levelt, $seqde ) = @$hit;

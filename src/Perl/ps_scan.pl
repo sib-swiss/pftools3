@@ -880,7 +880,6 @@ my $postProcessDispatchTable = {
         foreach my $target_hit ( @$target ) {
             my $level = -1;
             foreach my $effector_hit ( @$effector ) {
-                last if $effector_hit->[1] > $target_hit->[2];
                 $level = 0, last if $effector_hit->[1] <= $target_hit->[1]
                                     and $effector_hit->[2] >= $target_hit->[2];
             }

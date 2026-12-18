@@ -407,8 +407,8 @@ int main (int argc, char *argv[])
     do {
       if (tmpPrf->Type == PF_MATRIX)
 				++MatrixProfileCount;
-      else
-			++PatternProfileCount;
+      else if (tmpPrf->Type == PF_PATTERN)
+				++PatternProfileCount;
       tmpPrf = tmpPrf->next;
     } while (tmpPrf);
 
@@ -421,7 +421,7 @@ int main (int argc, char *argv[])
       if (tmpPrf->Type == PF_MATRIX) {
 				MatrixPrfs[iMatrixPrf++] = (struct Profile *) tmpPrf;
       }
-      else {
+      else if (tmpPrf->Type == PF_PATTERN) {
 				PatternPrfs[iPatternPrf++] = (struct Profile *) tmpPrf;
       }
       tmpPrf = tmpPrf->next;

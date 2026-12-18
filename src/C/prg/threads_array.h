@@ -297,9 +297,15 @@ static void *thread_xaliPT( void * _Data)
 				                       CutOff, NALI); 
 			  
     if (nali <= 0) {
-      fprintf(stderr,"Thread %lu : Internal error xalip reported no possible alignment for sequence %lu(%u) (nali=%i)!\n%s\n",
-	      ((struct ThreadData*) _Data)->threadId, i, Array[i].SeqId, nali, SeqData.Data.Header);
-//       pthread_exit((void*)1);          
+      /* xalip failed (e.g. inconsistent alignment with a very low cut-off): skip this profile/sequence pair */
+      const char * SeqId = SeqData.Data.Header;
+      if (*SeqId == '>' || *SeqId == '@') ++SeqId;
+      fprintf(stderr,"Warning: xalip failed for profile %.*s (%.*s) on sequence %.*s (nali=%i) - skipped.\n",
+	      (int) strcspn(prf->AC_Number, ";"), prf->AC_Number,
+	      (int) strcspn(prf->Identification, ";"), prf->Identification,
+	      (int) strcspn(SeqId, " \t\r\n"), SeqId,
+	      nali);
+      continue;
     }
     
     // Alignement is not filled from start !!!

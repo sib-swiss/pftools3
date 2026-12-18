@@ -2,7 +2,7 @@
 
 # ps_scan - a PROSITE scanning program
 #
-# Revision: 1.91
+# Revision: 1.92
 #
 # Copyright (C) 2001-2020 SIB Swiss Institute of Bioinformatics
 # Authors:
